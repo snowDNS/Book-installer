@@ -1,0 +1,26 @@
+name: BookInstaller checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    name: iOS build and tests
+    runs-on: macos-26
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Install Rust simulator target
+        run: |
+          rustup update stable
+          rustup target add aarch64-apple-ios-sim
+      - name: Build and run iOS tests
+        run: scripts/check-ios.sh
