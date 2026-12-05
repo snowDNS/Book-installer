@@ -132,6 +132,9 @@ struct RootView: View {
         // as BookInstallerApp checks BookInstaller itself, so the Sources tile
         // can show how many there are.
         .task { await sourcesManager.checkAtLaunch(apps: appsManager) }
+        .toolbarBackground(.visible, for: .tabBar)
+        .toolbarBackground(Color.white.opacity(0.96), for: .tabBar)
+        .toolbarColorScheme(.light, for: .tabBar)
         .tint(Theme.accent)
         .preferredColorScheme(.light)
         // A swipe down is a cancel; the sign-in closing it is not.
