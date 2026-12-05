@@ -48,7 +48,7 @@ struct PairingView: View {
     // MARK: Header
 
     private var header: some View {
-        BrandHeader(icon: "lock.doc", image: "PairingLogo", title: L("Pairing")) {
+        BrandHeader(icon: "lock.doc", image: "PairingLogo", title: L("Pairing"), subtitle: L("Create and install this iPhone’s pairing file")) {
             statusPill
                 .transition(.opacity)
                 .id(statusID)
