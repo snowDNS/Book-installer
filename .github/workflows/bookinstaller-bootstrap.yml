@@ -32,3 +32,5 @@ jobs:
             git commit -m "Import and rebrand BookInstaller source [bootstrap-complete]"
             git push
           fi
+
+# Bootstrap runner enabled for the uploaded source archive.
