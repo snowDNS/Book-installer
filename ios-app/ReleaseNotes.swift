@@ -38,9 +38,9 @@ final class ReleaseNotesStore: ObservableObject {
 
     /// Newest first; 100 is the most one page holds, and covers every release so far.
     static let releasesAPIURL =
-        "https://api.github.com/repos/avongg/BookInstaller/releases?per_page=100"
+        "https://api.github.com/repos/snowDNS/BookI-installer-/releases?per_page=100"
     /// Where the notes can be read when they can't be loaded here.
-    static let releasesPageURL = URL(string: "https://github.com/avongg/BookInstaller/releases")!
+    static let releasesPageURL = URL(string: "https://github.com/snowDNS/BookI-installer-/releases")!
 
     enum State: Equatable {
         case idle
