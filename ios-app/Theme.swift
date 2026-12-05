@@ -1,75 +1,50 @@
 import SwiftUI
 
-/// The app's shared visual language: a ramp of night blues, three blues
-/// with a job each, and the cards, buttons and headers every screen is
-/// composed from.
-///
-/// The surfaces are navy so dark they read as night, and the blues are kept
-/// apart by what they do: `navy` for the logo art and the wash at the top of
-/// a page, `blue` for what's filled behind white (the main button), `accent`
-/// for what's drawn on the dark (progress, links, the selection). Depth comes
-/// from a step between surfaces and a hairline edge.
+/// BookInstaller's visual system: crisp monochrome surfaces, confident
+/// typography and restrained status colours. Shared by every screen so the
+/// installer, app library and tools feel like one product.
 enum Theme {
-    // MARK: Ramp
+    // MARK: Surfaces
 
-    /// The page behind everything: a navy so deep it reads as black until a
-    /// card sits on it.
-    static let page = Color.white
-    /// A card on the page.
-    static let card = Color(red: 0.97, green: 0.97, blue: 0.97)
-    /// One step above a card: popups, which float over the dimmed app.
+    /// Soft near-white canvas behind every screen.
+    static let page = Color(red: 0.957, green: 0.957, blue: 0.957)
+    /// Cards stay pure white for a clear layer above the canvas.
+    static let card = Color.white
+    /// Floating sheets and popups.
     static let raised = Color.white
-    /// The pale blue that controls and edges are drawn in, faintly, so they
-    /// stay in the ramp's hue instead of greying it.
+    /// Monochrome control fill.
     static let ice = Color.black
-    /// A control's fill, a step up from whatever it sits on.
-    static let control = ice.opacity(0.07)
-    /// The edge of a card or control.
-    static let hairline = ice.opacity(0.1)
-    /// Captions, meta and quiet icons: a slate blue, at least 4.5:1 on a
-    /// popup and more on a card.
+    static let control = ice.opacity(0.055)
+    /// Quiet but visible borders.
+    static let hairline = Color.black.opacity(0.085)
+    /// Secondary copy and metadata.
     static let muted = Color(red: 0.43, green: 0.43, blue: 0.43)
 
-    // MARK: Colour
+    // MARK: Brand and status
 
-    /// The deep blue of the logo art's patterns, and of the wash at the top
-    /// of every page.
+    /// The BookInstaller mark is deliberately black and white.
     static let navy = Color.black
-    /// The filled blue: the main button and a ticked box. White on it reads
-    /// at 4.8:1.
+    /// Main actions use a solid black fill.
     static let blue = Color.black
-    /// The light blue drawn on the dark: progress, the selection, links and
-    /// a card's label icon. At least 6:1 on every surface above.
+    /// Links, selected controls and progress use the same monochrome accent.
     static let accent = Color.black
-    /// Done, connected, granted.
-    static let positive = Color(red: 76 / 255, green: 195 / 255, blue: 138 / 255)
-    /// Something needs the user, or will soon.
-    static let warning = Color(red: 229 / 255, green: 161 / 255, blue: 64 / 255)
-    /// Failed, missing, can't be undone.
-    static let negative = Color(red: 229 / 255, green: 72 / 255, blue: 77 / 255)
+    static let positive = Color(red: 0.18, green: 0.59, blue: 0.36)
+    static let warning = Color(red: 0.78, green: 0.48, blue: 0.10)
+    static let negative = Color(red: 0.78, green: 0.20, blue: 0.22)
 
     // MARK: Shape
 
-    /// Corner radius of a control: a field, a button, a row.
-    static let controlRadius: CGFloat = 12
-    /// Corner radius of a card.
-    static let cardRadius: CGFloat = 20
-    /// Corner radius of a popup.
-    static let popupRadius: CGFloat = 24
-
-    /// The widest a page's column grows, its padding included. A phone is
-    /// narrower than this; a wider window, such as an open iPhone Duo (about
-    /// 950 points across) or an iPad, keeps the column at this width and
-    /// centres it rather than stretching every card across the screen.
-    static let columnWidth: CGFloat = 600
+    static let controlRadius: CGFloat = 14
+    static let cardRadius: CGFloat = 22
+    static let popupRadius: CGFloat = 26
+    static let columnWidth: CGFloat = 620
 }
 
 // MARK: - Page column
 
 extension View {
-    /// Holds a page's content to `Theme.columnWidth`, centred. Goes inside the
-    /// page's scroll view, which still spans the window, so the page scrolls
-    /// from anywhere and its backdrop fills the screen.
+    /// Holds a page's content to a readable width and centres it on larger
+    /// iPhones and iPads without stretching individual cards.
     func pageColumn() -> some View {
         frame(maxWidth: Theme.columnWidth)
             .frame(maxWidth: .infinity)
@@ -78,21 +53,21 @@ extension View {
 
 // MARK: - Background
 
-/// The page every screen sits on: the night-blue page with a wash of navy at
-/// the top, where each page's logo tile and title sit, gone by the middle of
-/// a phone's screen. Still: nothing in it moves.
+/// A calm neutral canvas with a subtle top highlight.
 struct AppBackground: View {
     var body: some View {
         Theme.page
             .overlay(alignment: .top) {
-                EllipticalGradient(colors: [Theme.navy.opacity(0.06), Theme.navy.opacity(0)],
-                                   center: .top, startRadiusFraction: 0, endRadiusFraction: 1)
-                    .frame(height: 480)
+                LinearGradient(
+                    colors: [Color.white.opacity(0.72), Color.white.opacity(0)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .frame(height: 360)
             }
             .ignoresSafeArea()
     }
 }
-
 // MARK: - Cards
 
 /// The container every section sits in.
