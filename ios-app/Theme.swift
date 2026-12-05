@@ -595,7 +595,10 @@ struct StatusDot: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
         }
-        .padding(.vertical, 4)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(Capsule().fill(Theme.control))
+        .overlay(Capsule().strokeBorder(Theme.hairline, lineWidth: 1))
         .accessibilityElement(children: .combine)
     }
 }
