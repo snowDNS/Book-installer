@@ -9,13 +9,13 @@ final class UpdateChecker: ObservableObject {
 
     /// The newest published, non-prerelease release; its `tag_name` is e.g. "v1.5.3".
     static let latestReleaseAPIURL =
-        "https://api.github.com/repos/avongg/BookInstaller/releases/latest"
+        "https://api.github.com/repos/snowDNS/BookI-installer-/releases/latest"
     /// The install page the banner offers first, which carries the OTA links.
     static let installPageURL = "https://github.com/snowDNS/BookI-installer-/"
     /// The latest release's unsigned IPA, for the banner's other two ways:
     /// signed with the Apple ID's certificate, or installed in LiveContainer.
     static let releaseIPAURL =
-        "https://github.com/avongg/BookInstaller/releases/latest/download/BookInstaller.ipa"
+        "https://github.com/snowDNS/BookI-installer-/releases/latest/download/BookInstaller.ipa"
 
     /// The newest version GitHub advertises, once fetched.
     @Published private(set) var latestVersion: String?
