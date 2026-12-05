@@ -628,48 +628,46 @@ struct BrandHeader<Accessory: View>: View {
     /// Asset image shown instead of the SF Symbol `icon`.
     var image: String? = nil
     var title: String
-    /// Shows a Beta badge next to the title.
     var beta: Bool = false
-    /// A line tucked under the title, close enough to read as one block.
     var subtitle: String? = nil
     @ViewBuilder var accessory: () -> Accessory
 
     @Environment(\.verticalSizeClass) private var verticalSizeClass
 
-    /// True in a short window, where the header takes one row.
     private var isRow: Bool { verticalSizeClass == .compact }
-    private var glyphSide: CGFloat { isRow ? 48 : 72 }
-    private var alignment: HorizontalAlignment { isRow ? .leading : .center }
+    private var glyphSide: CGFloat { isRow ? 48 : 64 }
+    private var titleFont: Font { isRow ? .title2.weight(.semibold) : .title.weight(.semibold) }
 
     var body: some View {
-        // One layout that changes shape, so a rotation moves the pieces
-        // rather than swapping them out.
-        let layout = isRow ? AnyLayout(HStackLayout(spacing: 16))
-                           : AnyLayout(VStackLayout(spacing: 16))
-        layout {
+        HStack(alignment: .center, spacing: 16) {
             glyph
                 .frame(width: glyphSide, height: glyphSide)
-            VStack(alignment: alignment, spacing: 8) {
-                VStack(alignment: alignment, spacing: 4) {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text(title)
-                            .font((isRow ? Font.title : .largeTitle).weight(.semibold))
-                        if beta { BetaBadge() }
-                    }
-                    if let subtitle {
-                        Text(subtitle)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
+                .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text(title)
+                        .font(titleFont)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.78)
+                    if beta { BetaBadge() }
                 }
+
+                if let subtitle {
+                    Text(subtitle)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
                 accessory()
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.top, 8)
     }
 
-    /// The icon art's corner radius, at any size.
     private var cornerRadius: CGFloat { glyphSide * 23 / 86 }
 
     private var tile: RoundedRectangle {
@@ -682,7 +680,6 @@ struct BrandHeader<Accessory: View>: View {
             Image(image)
                 .logoArt()
                 .clipShape(tile)
-                // The art's dark tile would melt into the page without it.
                 .overlay(tile.strokeBorder(Theme.hairline, lineWidth: 1))
         } else {
             ZStack {
