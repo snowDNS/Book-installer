@@ -83,7 +83,10 @@ struct MyAppsView: View {
             ScrollView {
                 VStack(spacing: 16) {
                     header.cascadeItem(0)
-                    actions.cascadeItem(1)
+                    if manager.hasLoaded && !manager.mine.isEmpty {
+                        overview.cascadeItem(1)
+                    }
+                    actions.cascadeItem(2)
                     list
                 }
                 .padding(20)
@@ -124,6 +127,65 @@ struct MyAppsView: View {
                              : (mine.count == 1 ? L("%d app", mine.count) : L("%d apps", mine.count)),
                           color: expiring > 0 ? Theme.warning : Theme.positive)
                     .transition(.opacity)
+            }
+        }
+    }
+
+    // MARK: Library overview
+
+    /// A compact snapshot makes the page useful at a glance before the user
+    /// reaches the individual app cards.
+    private var overview: some View {
+        let mine = manager.mine
+        let needsAttention = mine.filter {
+            [.expired, .critical].contains(ExpiryUrgency.of($0.current))
+        }.count
+
+        return PanelCard {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(alignment: .center) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(L("Your library"))
+                            .font(.subheadline.weight(.semibold))
+                        Text(L("Apps installed with BookInstaller"))
+                            .font(.caption)
+                            .foregroundStyle(Theme.muted)
+                    }
+                    Spacer()
+                    Image(systemName: "square.grid.2x2.fill")
+                        .font(.title2)
+                        .foregroundStyle(Theme.accent)
+                        .frame(width: 44, height: 44)
+                        .background(Theme.accent.opacity(0.09), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                }
+
+                HStack(spacing: 0) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("\(mine.count)")
+                            .font(.system(size: 28, weight: .bold, design: .rounded))
+                            .monospacedDigit()
+                        Text(L("Installed"))
+                            .font(.caption)
+                            .foregroundStyle(Theme.muted)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                    Rectangle()
+                        .fill(Theme.hairline)
+                        .frame(width: 1, height: 38)
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("\(needsAttention)")
+                            .font(.system(size: 28, weight: .bold, design: .rounded))
+                            .monospacedDigit()
+                            .foregroundStyle(needsAttention > 0 ? Theme.warning : Theme.positive)
+                        Text(L("Need attention"))
+                            .font(.caption)
+                            .foregroundStyle(Theme.muted)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.leading, 20)
+                }
             }
         }
     }
@@ -205,11 +267,11 @@ struct MyAppsView: View {
         if manager.hasLoaded && mine.isEmpty && !manager.isWorking {
             emptyState
                 .transition(.cardAppear)
-                .cascadeItem(2)
+                .cascadeItem(3)
         } else if !mine.isEmpty {
             // Enumerated so rows redraw on a language change.
             ForEach(Array(mine.enumerated()), id: \.element.id) { idx, status in
-                row(status).cascadeItem(2 + idx)
+                row(status).cascadeItem(3 + idx)
             }
         }
     }
