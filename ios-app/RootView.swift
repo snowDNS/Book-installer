@@ -663,12 +663,11 @@ struct ToolsView: View {
         Engine.deviceCanSelfPair ? position + 1 : position
     }
 
-    /// Just the title: the tiles below carry the iconography on this page.
+    /// A proper page identity, matching the rest of BookInstaller's screens.
     private var header: some View {
-        Text(L("Tools"))
-            .font(.largeTitle.weight(.medium))
-            .frame(maxWidth: .infinity)
-            .padding(.top, 8)
+        BrandHeader(icon: "wrench.and.screwdriver",
+                    title: L("Tools"),
+                    subtitle: L("Utilities for managing apps and your device")) { }
     }
 }
 
@@ -718,6 +717,7 @@ private struct ToolTile: View {
             }
         }
         .cardSurface(in: tile)
+        .shadow(color: Theme.navy.opacity(0.045), radius: 14, x: 0, y: 6)
         .contentShape(tile)
     }
 
