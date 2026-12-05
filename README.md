@@ -22,7 +22,7 @@
 > [!CAUTION]
 > **Only install BookInstaller from the official source.**
 >
-> This project is open source, which means anyone can fork the code, insert a credential stealer that
+> This project is source-available for non-commercial use under the included custom license. Anyone can inspect the code, and a malicious fork could insert a credential stealer that
 > uploads your Apple ID and password to their own server, rebuild it, and redistribute it under the same
 > name and icon. A malicious fork looks identical to the real app from the outside.
 >
@@ -52,7 +52,7 @@ to understand how any of the underlying machinery works. You just open the app, 
 it do the rest. For anyone who's ever wanted to sideload but didn't own a Mac or PC, this removes the
 biggest barrier to getting started.
 
-And because it's open source, you don't have to take my word for any of it. The full code is available for
+And because the source is available, you don't have to take my word for any of it. The full code is available for
 anyone to read, audit, or contribute to, so you can see exactly what's running on your device.
 
 ## Requirements
