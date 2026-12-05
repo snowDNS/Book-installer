@@ -459,7 +459,7 @@ struct EntitlementsView: View {
     // MARK: Header
 
     private var header: some View {
-        BrandHeader(icon: "checklist", image: "EntitlementsLogo", title: L("Entitlements")) {
+        BrandHeader(icon: "checklist", image: "EntitlementsLogo", title: L("Entitlements"), subtitle: L("Review and manage app capabilities")) {
             if let team = manager.teamSummary {
                 StatusDot(text: team, color: Theme.positive)
                     .transition(.opacity)
