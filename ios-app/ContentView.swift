@@ -160,7 +160,7 @@ struct ContentView: View {
     // MARK: Header
 
     private var header: some View {
-        BrandHeader(icon: "arrow.down.app", image: "AppLogo", title: "BookInstaller") {
+        BrandHeader(icon: "arrow.down.app", image: "AppLogo", title: "BookInstaller", subtitle: L("Install and manage apps directly from your iPhone")) {
             statusDot
                 .transition(.opacity)
                 .id(statusDotID)
