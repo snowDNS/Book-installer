@@ -167,17 +167,9 @@ final class KeepAlive: NSObject {
             default: break
             }
         }
-        if #available(iOS 27.0, *) {
-            // While it plays, this app never deactivates the session itself.
-            observe(AVAudioSession.didBecomeInactiveNotification) { me, note in
-                let context = note.userInfo?[AVAudioSession.deactivationContextKey]
-                    as? AVAudioSession.DeactivationContext
-                if context?.source != .app { me.interruptionBegan() }
-            }
-            observe(AVAudioSession.resumptionRecommendationNotification) { me, _ in
-                me.interruptionEnded()
-            }
-        }
+        // Use the interruption notifications supported by the deployment SDK.
+        // The newer AVAudioSession deactivation/resumption notifications are
+        // not present in the Xcode 26.6 SDK used by the project CI.
         // AirPods connecting, headphones unplugged, CarPlay.
         observe(AVAudioSession.routeChangeNotification) { me, note in
             let reason = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt
