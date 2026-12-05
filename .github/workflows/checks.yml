@@ -24,3 +24,5 @@ jobs:
           rustup target add aarch64-apple-ios-sim
       - name: Build and run iOS tests
         run: scripts/check-ios.sh
+
+# Continuous validation for the BookInstaller fork.
