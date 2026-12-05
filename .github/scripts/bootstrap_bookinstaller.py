@@ -32,16 +32,10 @@ for item in source_root.iterdir():
     if item.name in {".git", ".github"} and target.exists():
         if item.name == ".github" and item.is_dir():
             for child in item.iterdir():
-                if child.name == "workflows" and child.is_dir():
-                    dest = target / "workflows"
-                    dest.mkdir(parents=True, exist_ok=True)
-                    for wf in child.iterdir():
-                        if wf.name != "bookinstaller-bootstrap.yml":
-                            out = dest / wf.name
-                            if out.exists():
-                                if out.is_dir(): shutil.rmtree(out)
-                                else: out.unlink()
-                            shutil.copytree(wf, out) if wf.is_dir() else shutil.copy2(wf, out)
+                if child.name == "workflows":
+                    # The GitHub App token lacks the separate workflows permission.
+                    # Keep our bootstrap workflow; source workflows can be added later.
+                    continue
                 else:
                     out = target / child.name
                     if out.exists():
