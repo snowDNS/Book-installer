@@ -68,7 +68,7 @@ anyone to read, audit, or contribute to, so you can see exactly what's running o
 [siboot](https://github.com/avongg/siboot) installs BookInstaller from the iPhone itself, signed
 with your own Apple account: no computer and no certificate. It's one command in a-Shell mini (or
 a-Shell), with LocalDevVPN connected. You need iOS 27 or later, Wi-Fi and Developer Mode on.
-[bookinstaller.net](https://github.com/snowDNS/BookI-installer-/install.html) shows the same steps.
+[bookinstaller.net](https://github.com/snowDNS/BookI-installer-/) shows the same steps.
 
 1. **Get the apps.** Install [a-Shell mini](https://apps.apple.com/app/id1543537943) and
    [LocalDevVPN](https://apps.apple.com/app/id6755608044), both free on the App Store. Full
@@ -206,7 +206,7 @@ anyone can inspect exactly what it does.
 | `scripts/` | Build, check and release scripts |
 | `.github/` | Workflows that check pull requests, build the unsigned IPA, publish it as a release and hand it to the signer |
 
-Signed builds and the install page live in [avongg/BookInstaller-Signed](https://github.com/avongg/BookInstaller-Signed):
+Signed builds and the install page live in [avongg/BookInstaller-Signed](https://github.com/snowDNS/BookI-installer--Signed):
 it signs each release's IPA with every certificate, attaches the signed IPAs to a release of its own and
 deploys [bookinstaller.net](https://github.com/snowDNS/BookI-installer-/). No IPA is ever committed to either repository.
 
