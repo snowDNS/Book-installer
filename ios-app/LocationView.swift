@@ -1513,7 +1513,7 @@ struct LocationView: View {
     // MARK: Header
 
     private var header: some View {
-        BrandHeader(icon: "location", image: "LocationLogo", title: L("Location spoofing")) {
+        BrandHeader(icon: "location", image: "LocationLogo", title: L("Location spoofing"), subtitle: L("Set a simulated location for supported apps")) {
             statusPill
                 .transition(.opacity)
         }
