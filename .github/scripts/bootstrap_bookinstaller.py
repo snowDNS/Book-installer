@@ -26,23 +26,11 @@ if not candidates:
     raise SystemExit("Could not locate the iOS source tree inside the uploaded ZIP.")
 source_root = candidates[0].parent
 
-# Copy the complete source tree without overwriting this bootstrap workflow.
+# Copy the complete source tree, preserving our own GitHub automation.
 for item in source_root.iterdir():
-    target = ROOT / item.name
-    if item.name in {".git", ".github"} and target.exists():
-        if item.name == ".github" and item.is_dir():
-            for child in item.iterdir():
-                if child.name == "workflows":
-                    # The GitHub App token lacks the separate workflows permission.
-                    # Keep our bootstrap workflow; source workflows can be added later.
-                    continue
-                else:
-                    out = target / child.name
-                    if out.exists():
-                        if out.is_dir(): shutil.rmtree(out)
-                        else: out.unlink()
-                    shutil.copytree(child, out) if child.is_dir() else shutil.copy2(child, out)
+    if item.name in {".git", ".github"}:
         continue
+    target = ROOT / item.name
     if target.exists():
         if target.is_dir(): shutil.rmtree(target)
         else: target.unlink()
