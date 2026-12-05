@@ -784,7 +784,7 @@ struct AppsView: View {
     // MARK: Header
 
     private var header: some View {
-        BrandHeader(icon: "app.badge.clock", image: "AppsLogo", title: L("Sideloaded apps")) {
+        BrandHeader(icon: "app.badge.clock", image: "AppsLogo", title: L("Sideloaded apps"), subtitle: L("Review app signatures and installed provisioning profiles")) {
             if manager.hasLoaded {
                 let expiring = manager.expiringSoon
                 StatusDot(text: expiring > 0
