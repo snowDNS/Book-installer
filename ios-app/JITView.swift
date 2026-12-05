@@ -34,7 +34,7 @@ struct JITView: View {
     // MARK: Header
 
     private var header: some View {
-        BrandHeader(icon: "bolt", image: "JITLogo", title: L("JIT")) {
+        BrandHeader(icon: "bolt", image: "JITLogo", title: L("JIT"), subtitle: L("Launch development apps with Just-In-Time support")) {
             if let status = manager.status, status.phase == .attached {
                 StatusDot(text: L("JIT on for %@", status.app.name), color: Theme.positive)
                     .transition(.opacity)
