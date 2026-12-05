@@ -117,7 +117,7 @@ struct MyAppsView: View {
     // MARK: Header
 
     private var header: some View {
-        BrandHeader(icon: "square.grid.2x2", image: "AppsLogo", title: L("My apps")) {
+        BrandHeader(icon: "square.grid.2x2", image: "AppsLogo", title: L("My apps"), subtitle: L("Your installed apps, all in one place")) {
             let mine = manager.mine
             if manager.hasLoaded && !mine.isEmpty {
                 let expiring = mine.filter { [.expired, .critical].contains(ExpiryUrgency.of($0.current)) }.count
