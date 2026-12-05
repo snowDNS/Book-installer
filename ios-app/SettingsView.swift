@@ -65,6 +65,9 @@ struct SettingsView: View {
                 advancedSection
                 logSection
             }
+            .scrollContentBackground(.hidden)
+            .background(AppBackground())
+            .tint(Theme.accent)
             .sheet(item: $editorTarget) { AccountEditor(target: $0) }
             .sheet(isPresented: $showReport) { ReportProblemView() }
             // Attached to the Form, apart from the download alert below, so the
