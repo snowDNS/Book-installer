@@ -244,6 +244,9 @@ struct AccountEditor: View {
                      : L("Enter the password again to save this Apple ID."))
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(AppBackground())
+        .tint(Theme.accent)
         .navigationTitle(target.account == nil ? L("Add Apple ID") : L("Edit Apple ID"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
