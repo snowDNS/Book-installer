@@ -3,8 +3,8 @@
 // Defensive contract: no Rust panics cross this boundary. Fallible calls
 // return an int32 code (0 == OK) and may hand back heap strings that the
 // caller MUST release with si_string_free().
-#ifndef SIDEINSTALLER_H
-#define SIDEINSTALLER_H
+#ifndef BOOKINSTALLER_H
+#define BOOKINSTALLER_H
 
 #include <stddef.h>
 #include <stdint.h>
