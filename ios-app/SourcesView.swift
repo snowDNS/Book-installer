@@ -533,7 +533,7 @@ struct SourcesView: View {
     // MARK: Header
 
     private func header(updates: Int) -> some View {
-        BrandHeader(icon: "square.stack.3d.down.right", image: "SourcesLogo", title: L("Sources")) {
+        BrandHeader(icon: "square.stack.3d.down.right", image: "SourcesLogo", title: L("Sources"), subtitle: L("Browse app catalogs and keep installed apps up to date")) {
             if updates > 0 {
                 StatusDot(text: updates == 1 ? L("%d update", updates) : L("%d updates", updates),
                           color: Theme.warning)
