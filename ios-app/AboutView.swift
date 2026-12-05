@@ -78,7 +78,7 @@ struct AboutView: View {
                          action: { showReleaseNotes = true })
                 AboutRow(systemImage: "chevron.left.forwardslash.chevron.right",
                          title: L("Source code"),
-                         urlString: "https://github.com/avongg/BookInstaller/tree/main")
+                         urlString: "https://github.com/snowDNS/BookI-installer-/tree/main")
                 AboutRow(systemImage: "exclamationmark.bubble",
                          title: L("Report a problem"),
                          detail: L("Opens a GitHub issue with this app's details, its log and crash logs."),
