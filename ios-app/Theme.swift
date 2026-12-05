@@ -7,35 +7,35 @@ enum Theme {
     // MARK: Surfaces
 
     /// Soft near-white canvas behind every screen.
-    static let page = Color(red: 0.957, green: 0.957, blue: 0.957)
+    static let page = Color(red: 0.949, green: 0.961, blue: 0.980)
     /// Cards stay pure white for a clear layer above the canvas.
     static let card = Color.white
     /// Floating sheets and popups.
     static let raised = Color.white
     /// Monochrome control fill.
-    static let ice = Color.black
-    static let control = ice.opacity(0.055)
+    static let ice = Color(red: 0.93, green: 0.95, blue: 0.98)
+    static let control = ice
     /// Quiet but visible borders.
-    static let hairline = Color.black.opacity(0.085)
+    static let hairline = Color(red: 0.82, green: 0.86, blue: 0.92).opacity(0.72)
     /// Secondary copy and metadata.
-    static let muted = Color(red: 0.43, green: 0.43, blue: 0.43)
+    static let muted = Color(red: 0.39, green: 0.44, blue: 0.52)
 
     // MARK: Brand and status
 
     /// The BookInstaller mark is deliberately black and white.
-    static let navy = Color.black
+    static let navy = Color(red: 0.09, green: 0.16, blue: 0.29)
     /// Main actions use a solid black fill.
-    static let blue = Color.black
+    static let blue = Color(red: 0.16, green: 0.36, blue: 0.82)
     /// Links, selected controls and progress use the same monochrome accent.
-    static let accent = Color.black
+    static let accent = Color(red: 0.16, green: 0.36, blue: 0.82)
     static let positive = Color(red: 0.18, green: 0.59, blue: 0.36)
     static let warning = Color(red: 0.78, green: 0.48, blue: 0.10)
     static let negative = Color(red: 0.78, green: 0.20, blue: 0.22)
 
     // MARK: Shape
 
-    static let controlRadius: CGFloat = 14
-    static let cardRadius: CGFloat = 22
+    static let controlRadius: CGFloat = 15
+    static let cardRadius: CGFloat = 24
     static let popupRadius: CGFloat = 26
     static let columnWidth: CGFloat = 620
 }
@@ -59,11 +59,15 @@ struct AppBackground: View {
         Theme.page
             .overlay(alignment: .top) {
                 LinearGradient(
-                    colors: [Color.white.opacity(0.72), Color.white.opacity(0)],
+                    colors: [
+                        Color(red: 0.88, green: 0.92, blue: 0.99).opacity(0.82),
+                        Color.white.opacity(0.18),
+                        Color.white.opacity(0)
+                    ],
                     startPoint: .top,
                     endPoint: .bottom
                 )
-                .frame(height: 360)
+                .frame(height: 420)
             }
             .ignoresSafeArea()
     }
@@ -79,6 +83,7 @@ struct PanelCard<Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(20)
             .cardSurface(in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
+            .shadow(color: Theme.navy.opacity(0.045), radius: 16, x: 0, y: 7)
     }
 }
 
@@ -683,7 +688,13 @@ struct BrandHeader<Accessory: View>: View {
                 .overlay(tile.strokeBorder(Theme.hairline, lineWidth: 1))
         } else {
             ZStack {
-                tile.fill(Theme.navy)
+                tile.fill(
+                    LinearGradient(
+                        colors: [Theme.navy, Theme.accent],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
                 tile.strokeBorder(Theme.hairline, lineWidth: 1)
                 Image(systemName: icon)
                     .font(.system(size: glyphSide * 32 / 72))
