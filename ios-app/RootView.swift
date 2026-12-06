@@ -89,6 +89,7 @@ struct RootView: View {
                       sideBySideManager: sideBySideManager,
                       sourcesManager: sourcesManager,
                       jitManager: jitManager)
+                // The filled wrench mark distinguishes the Tools destination at a glance.
                 .tabItem { Label(L("Tools"), systemImage: "wrench.and.screwdriver.fill") }
                 .tag(Page.tools)
             AboutView()
