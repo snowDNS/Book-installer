@@ -44,6 +44,9 @@ struct ReportProblemView: View {
                 crashSection
                 sendSection(report)
             }
+            .scrollContentBackground(.hidden)
+            .background(AppBackground())
+            .tint(Theme.accent)
             .navigationTitle(L("Report a problem"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
