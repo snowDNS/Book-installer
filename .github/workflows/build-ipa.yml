@@ -9,8 +9,13 @@ on:
         default: "2.4.1"
         type: string
   push:
+    branches: [main]
     tags:
       - "v*"
+    paths:
+      - "scripts/export-ipa.sh"
+      - "bookinstaller-logo.jpg"
+      - "ios-app/Assets.xcassets/AppIcon.appiconset/**"
 
 permissions:
   contents: read
