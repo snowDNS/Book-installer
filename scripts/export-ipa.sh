@@ -1,5 +1,6 @@
 #!/bin/bash
 # Build an unsigned BookInstaller IPA from any branch, with the bundle id the
+# GitHub Actions build uses the xcode-27 runner for the required iOS 27.1 SDK.
 # public IPA uses, for signers that take any bundle id (Feather and the like).
 #
 #   scripts/export-ipa.sh            pick a branch from a list
