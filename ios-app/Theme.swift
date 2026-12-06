@@ -757,7 +757,7 @@ private struct PrimaryButtonBody: View {
             .font(.headline)
             .foregroundStyle(isEnabled ? Color.black : Theme.muted)
             // A spinner in the label, while the button's action is under way.
-            .tint(.white)
+            .tint(.black)
             .frame(maxWidth: .infinity, minHeight: 52)
             .padding(.horizontal, 20)
             .background(shape.fill(isEnabled ? Theme.blue : Theme.control))
