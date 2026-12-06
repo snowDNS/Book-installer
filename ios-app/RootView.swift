@@ -730,12 +730,15 @@ private struct ToolTile: View {
         if let image {
             Image(image)
                 .logoArt()
+                // Recolour the embedded blue app marks to BookInstaller yellow
+                // while preserving their original light/dark contrast.
+                .overlay(Theme.accent, blendMode: .color)
         } else {
             ZStack {
                 Rectangle().fill(Theme.raised)
                 Image(systemName: icon ?? "questionmark")
                     .font(.system(size: 28))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.navy)
             }
         }
     }

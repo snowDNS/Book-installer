@@ -216,6 +216,44 @@ fi
 touch "$FFI_CACHE/$ffi_key"
 cp -R "$FFI_CACHE/$ffi_key/BookInstallerFFI.xcframework" "$SRC/"
 
+# --- App icon -----------------------------------------------------------------
+# Always rebuild every AppIcon slot from the generated BookInstaller drill mark.
+# The old asset catalog PNGs came from SideInstaller and overrode the in-app logo.
+icon_source="$SRC/bookinstaller-logo.jpg"
+icon_set="$SRC/ios-app/Assets.xcassets/AppIcon.appiconset"
+if [ -f "$icon_source" ] && [ -d "$icon_set" ]; then
+  make_icon() {
+    local name="$1" pixels="$2"
+    sips -s format png -z "$pixels" "$pixels" "$icon_source" --out "$icon_set/$name" >/dev/null
+  }
+  make_icon AppIcon-20@2x.png 40
+  make_icon AppIcon-20@3x.png 60
+  make_icon AppIcon-29.png 29
+  make_icon AppIcon-29@2x.png 58
+  make_icon AppIcon-29@3x.png 87
+  make_icon AppIcon-40@2x.png 80
+  make_icon AppIcon-40@3x.png 120
+  make_icon AppIcon@2x.png 120
+  make_icon AppIcon@3x.png 180
+  make_icon AppIcon-20~ipad.png 20
+  make_icon AppIcon-20@2x~ipad.png 40
+  make_icon AppIcon-29~ipad.png 29
+  make_icon AppIcon-29@2x~ipad.png 58
+  make_icon AppIcon-40~ipad.png 40
+  make_icon AppIcon-40@2x~ipad.png 80
+  make_icon AppIcon~ipad.png 76
+  make_icon AppIcon@2x~ipad.png 152
+  make_icon AppIcon-83.5@2x~ipad.png 167
+  make_icon AppIcon-60@2x~car.png 120
+  make_icon AppIcon-60@3x~car.png 180
+  make_icon AppIcon~ios-marketing.png 1024
+  make_icon AppIcon-Dark.png 1024
+  make_icon AppIcon-Tinted.png 1024
+  echo "==> Replaced all app icon variants with the generated yellow drill logo"
+else
+  echo "warning: generated drill logo or AppIcon asset set is missing; keeping branch icon assets"
+fi
+
 # --- App ----------------------------------------------------------------------
 echo "==> Building BookInstaller (Release, unsigned)"
 # A precompiled module of the previous export's Rust header fails the build.
