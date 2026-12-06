@@ -3,14 +3,14 @@
 
 <div align="center">
 
-<img src="app-icon.png" alt="BookInstaller" width="120" />
+<img src="app-icon.svg" alt="BookInstaller — white drill on yellow background" width="148" />
 
 # BookInstaller
 
-**Install SideStore and LiveContainer directly on your iPhone. No PC required.**
+**An open-source iOS toolkit for SideStore, LiveContainer and sideloading workflows.**
 
-[![Install](https://img.shields.io/badge/Install-BookInstaller-2ea44f?style=for-the-badge)](https://github.com/snowDNS/BookI-installer-/)
-[![Version](https://img.shields.io/badge/version-2.4.1-2669ed?style=for-the-badge)](CHANGELOG.md)
+[![Source code](https://img.shields.io/badge/Source%20code-BookInstaller-FFCD00?style=for-the-badge&labelColor=111111)](https://github.com/snowDNS/BookI-installer-/)
+[![Version](https://img.shields.io/badge/version-2.4.1-FFCD00?style=for-the-badge&labelColor=111111)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-iOS-lightgrey?style=for-the-badge&logo=apple)](#requirements)
 [![License](https://img.shields.io/badge/license-Custom-orange?style=for-the-badge)](LICENSE.md)
 
@@ -38,14 +38,13 @@
 
 ## What it is
 
-SideStore and LiveContainer are currently the best way to sideload on iOS. However, there's one big
-problem: installing them requires a PC, which many people don't have. That's why I made BookInstaller,
-a free and open-source iOS app that installs them directly on your iPhone, no PC required.
+BookInstaller is an open-source iOS project focused on simplifying SideStore, LiveContainer and
+sideloading workflows. Its source includes on-device setup, pairing, provisioning and installation
+features.
 
-BookInstaller handles the entire setup process on-device. It takes care of the pairing, provisioning, and
-installation steps that normally force you to plug into a computer and run desktop tools, all from a single
-app running on the phone itself. Once it's done, you get a fully working SideStore and LiveContainer
-setup ready to sideload your own apps.
+**Distribution note:** the signed IPA and the public self-install service are currently unavailable.
+This repository provides the source code; see [Installation status](#installation-status) before
+trying to install anything.
 
 The whole thing is built to be simple. There's no complicated configuration, no command line, and no need
 to understand how any of the underlying machinery works. You just open the app, follow a few steps, and let
@@ -213,6 +212,8 @@ for non-commercial purposes. Redistributing the official builds (IPAs) or moneti
 form requires written permission.
 
 <div align="center">
+
+<img src="app-icon.svg" alt="BookInstaller icon" width="72" />
 
 **BookInstaller by [avongg](https://github.com/avongg)**
 
