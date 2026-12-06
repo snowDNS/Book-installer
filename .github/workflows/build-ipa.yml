@@ -75,7 +75,6 @@ jobs:
 
       - name: Build unsigned IPA
         env:
-          MIN_IOS_SDK: "26.5"
           OUTPUT_DIR: build
           REVEAL: "0"
           SIMULATOR: "0"
