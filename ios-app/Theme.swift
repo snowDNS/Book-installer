@@ -687,6 +687,8 @@ struct BrandHeader<Accessory: View>: View {
         if let image {
             Image(image)
                 .logoArt()
+                // Give every utility header's blue source artwork the BookInstaller yellow treatment.
+                .overlay { Theme.accent.blendMode(.color) }
                 .clipShape(tile)
                 .overlay(tile.strokeBorder(Theme.hairline, lineWidth: 1))
         } else {
