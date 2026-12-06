@@ -20,14 +20,8 @@ enum SetupPage: Int, CaseIterable, Hashable {
     }
 }
 
-/// The first-run setup before `RootView`: three pages under a bar that fills a
-/// segment for each. Moving on, the page's objects slide out to the left one
-/// after another while the next page's come in from the right.
-///
-/// The terms and the bookinstaller.net answer are kept as soon as they're
-/// given, so setup left halfway resumes at the page it stopped on. The Apple
-/// ID page ends it: Continue saves the account, and "Set this up later" skips
-/// it; either sets `hasCompletedAccountSetup` and the app opens.
+/// The first-run setup has two pages: terms and Apple ID. It resumes at the
+/// first unfinished step; the Apple ID page can be completed or skipped.
 struct SetupView: View {
     static let acceptedTermsKey = "hasAcceptedTOS"
 
