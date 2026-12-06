@@ -9,8 +9,18 @@ on:
         default: "2.4.1"
         type: string
   push:
+    branches:
+      - main
     tags:
       - "v*"
+    paths:
+      - ".github/workflows/build-ipa.yml"
+      - "project.yml"
+      - "build-rust.sh"
+      - "rust-core/**"
+      - "ios-app/**"
+      - "ios-live-activity/**"
+      - "scripts/build-ipa.sh"
 
 permissions:
   contents: read
