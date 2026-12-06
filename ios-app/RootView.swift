@@ -732,7 +732,7 @@ private struct ToolTile: View {
                 .logoArt()
                 // Recolour the embedded blue app marks to BookInstaller yellow
                 // while preserving their original light/dark contrast.
-                .overlay(Theme.accent, blendMode: .color)
+                .overlay(Theme.accent.blendMode(.color))
         } else {
             ZStack {
                 Rectangle().fill(Theme.raised)
