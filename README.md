@@ -7,12 +7,14 @@
 
 # BookInstaller
 
-**An open-source iOS toolkit for SideStore, LiveContainer and sideloading workflows.**
+**Install and manage iOS apps on-device, with tools for pairing, signing, app management and more.**
 
 [![Source code](https://img.shields.io/badge/Source%20code-BookInstaller-FFCD00?style=for-the-badge&labelColor=111111)](https://github.com/snowDNS/BookI-installer-/)
 [![Version](https://img.shields.io/badge/version-2.4.1-FFCD00?style=for-the-badge&labelColor=111111)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-iOS-lightgrey?style=for-the-badge&logo=apple)](#requirements)
 [![License](https://img.shields.io/badge/license-Custom-orange?style=for-the-badge)](LICENSE.md)
+[![Build IPA](https://github.com/snowDNS/BookI-installer-/actions/workflows/build-ipa.yml/badge.svg)](https://github.com/snowDNS/BookI-installer-/actions/workflows/build-ipa.yml)
+[![Checks](https://github.com/snowDNS/BookI-installer-/actions/workflows/checks.yml/badge.svg)](https://github.com/snowDNS/BookI-installer-/actions/workflows/checks.yml)
 
 
 </div>
@@ -42,9 +44,7 @@ BookInstaller is an open-source iOS project focused on simplifying SideStore, Li
 sideloading workflows. Its source includes on-device setup, pairing, provisioning and installation
 features.
 
-**Distribution note:** the signed IPA and the public self-install service are currently unavailable.
-This repository provides the source code; see [Installation status](#installation-status) before
-trying to install anything.
+**Current build:** BookInstaller 2.4.1 has a successful iOS build and test run. GitHub Actions currently provides an **unsigned IPA artifact**; it must be signed with a valid Apple provisioning profile before it can be installed on a device. The artifact is temporary and expires, so use the latest [Build IPA workflow run](https://github.com/snowDNS/BookI-installer-/actions/workflows/build-ipa.yml), not an old download link.
 
 The whole thing is built to be simple. There's no complicated configuration, no command line, and no need
 to understand how any of the underlying machinery works. You just open the app, follow a few steps, and let
@@ -67,17 +67,9 @@ anyone to read, audit, or contribute to, so you can see exactly what's running o
 <details>
 <summary>Installation status</summary>
 
-**The iPhone self-install route and signed-download distribution are temporarily unavailable.**
-The previous instructions depended on `avongg/siboot` and a separate signed-build repository.
-Those endpoints currently return 404, so the old `curl` command must not be used and no
-enterprise-signed download is being advertised here.
+**A successful unsigned IPA build is available from GitHub Actions.** Open the [latest Build IPA run](https://github.com/snowDNS/BookI-installer-/actions/workflows/build-ipa.yml), expand **Artifacts**, and download `BookInstaller-unsigned-2.4.1`. The ZIP contains the IPA. It is not signed and cannot be installed directly until you sign it with your own valid Apple development certificate and provisioning profile.
 
-This repository contains the BookInstaller source code. It does not currently publish a verified
-signed IPA or a working self-install service. Do not enter your Apple Account credentials into
-third-party or unofficial builds.
-
-The installation instructions will be restored here only after the official installer and signed
-distribution endpoints have been verified.
+The former `avongg/siboot` installer and separate signed-build repository are not currently available at their documented URLs. Do not use old `curl` commands or unofficial mirrors, and do not enter your Apple Account credentials into third-party builds.
 
 </details>
 
@@ -188,10 +180,7 @@ anyone can inspect exactly what it does.
 | `scripts/` | Build, check and release scripts |
 | `.github/` | The current CI workflow that builds and tests the iOS app |
 
-**Distribution status:** this repository currently has no published GitHub Release and no verified
-signed-build or deployment workflow. The previously documented signed-build repository and siboot
-installer are not currently reachable at their documented URLs. They are separate projects; changes
-to this source repository do not update them automatically.
+**Distribution status:** CI builds and uploads an unsigned IPA artifact through GitHub Actions. No signed IPA or public self-install service is currently published. The previously documented signed-build repository and siboot installer are separate projects and are not updated by this repository.
 
 
 ## Contributing
