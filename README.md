@@ -3,7 +3,7 @@
 
 <div align="center">
 
-<img src="app-icon.svg" alt="BookInstaller — white drill on yellow background" width="148" />
+<img src="bookinstaller-logo.jpg" alt="BookInstaller — generated white drill on yellow background" width="148" />
 
 # BookInstaller
 
@@ -213,7 +213,7 @@ form requires written permission.
 
 <div align="center">
 
-<img src="app-icon.svg" alt="BookInstaller icon" width="72" />
+<img src="bookinstaller-logo.jpg" alt="BookInstaller icon" width="72" />
 
 **BookInstaller by [avongg](https://github.com/avongg)**
 
