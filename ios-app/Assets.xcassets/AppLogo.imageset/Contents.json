@@ -1,12 +1,15 @@
 {
   "images" : [
     {
-      "filename" : "AppLogo.png",
+      "filename" : "AppLogo.svg",
       "idiom" : "universal"
     }
   ],
   "info" : {
     "author" : "xcode",
     "version" : 1
+  },
+  "properties" : {
+    "preservesVectorRepresentation" : true
   }
 }
