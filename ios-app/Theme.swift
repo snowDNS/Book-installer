@@ -729,7 +729,7 @@ extension View {
 
 // MARK: - Buttons
 
-/// The full-width call to action: filled `blue` under a white label, the one
+/// The full-width call to action: filled yellow under a black label, the one
 /// solid colour on a page. Plays `sound` as it fires.
 struct PrimaryButtonStyle: PrimitiveButtonStyle {
     var sound: UISound = .press
