@@ -2,6 +2,19 @@
 
 All notable changes to BookInstaller are documented here.
 
+## 2.4.1 — BookInstaller edition
+
+### Changed
+- The app's visual identity now uses the BookInstaller yellow-and-cream theme, black text and the project's generated drill logo.
+- The former **My Apps** tab is now available inside **Tools**, keeping the bottom navigation focused on Install, Tools and About.
+- The Tools tab uses a dedicated tools icon, and tool artwork uses the yellow accent instead of the previous blue treatment.
+- The onboarding flow no longer asks users to confirm that they downloaded the app from an official website.
+- The app icon catalog is regenerated from the BookInstaller logo during the IPA build, replacing the inherited SideInstaller icon in the built app.
+
+### Build and distribution
+- The iOS simulator checks and unsigned IPA workflow completed successfully for this revision.
+- GitHub Actions uploads the unsigned IPA as a temporary workflow artifact. It is not an Apple-signed distribution build; signing with a valid Apple development certificate and provisioning profile is still required for installation.
+
 ## 2.4.1
 
 ### Fixed
