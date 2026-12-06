@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102B70"/>
+      <stop offset="1" stop-color="#07163D"/>
+    </linearGradient>
+    <linearGradient id="pages" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#26C6F5"/>
+      <stop offset="1" stop-color="#1261E8"/>
+    </linearGradient>
+    <linearGradient id="arrow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#CDEBFF"/>
+    </linearGradient>
+  </defs>
+  <path d="M256 438c-45-36-102-52-172-48-15 1-27-11-27-26V133c0-15 12-27 27-27 68-1 125 17 172 54 47-37 104-55 172-54 15 0 27 12 27 27v231c0 15-12 27-27 26-70-4-127 12-172 48Z" fill="url(#cover)"/>
+  <path d="M256 405c-43-32-94-46-153-44V139c58 1 109 18 153 52v214Z" fill="url(#pages)"/>
+  <path d="M256 405c43-32 94-46 153-44V139c-58 1-109 18-153 52v214Z" fill="url(#pages)"/>
+  <path d="M256 191v213" fill="none" stroke="#D8F4FF" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+  <path d="M220 246h72c8 0 14 6 14 14v68h31c12 0 18 14 9 23l-79 79a16 16 0 0 1-22 0l-79-79c-9-9-3-23 9-23h31v-68c0-8 6-14 14-14Z" fill="url(#arrow)" transform="translate(0 -35) scale(1 .9) translate(0 26)"/>
+  <path d="M198 366h116" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" opacity=".95"/>
+</svg>
