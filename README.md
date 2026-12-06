@@ -65,39 +65,22 @@ anyone to read, audit, or contribute to, so you can see exactly what's running o
 
 ## How to use it
 
-[siboot](https://github.com/avongg/siboot) installs BookInstaller from the iPhone itself, signed
-with your own Apple account: no computer and no certificate. It's one command in a-Shell mini (or
-a-Shell), with LocalDevVPN connected. You need iOS 27 or later, Wi-Fi and Developer Mode on.
-[bookinstaller.net](https://github.com/snowDNS/BookI-installer-/) shows the same steps.
+<details>
+<summary>Installation status</summary>
 
-1. **Get the apps.** Install [a-Shell mini](https://apps.apple.com/app/id1543537943) and
-   [LocalDevVPN](https://apps.apple.com/app/id6755608044), both free on the App Store. Full
-   [a-Shell](https://apps.apple.com/app/id1473805438) works too.
-2. **Turn on Developer Mode** in Settings › Privacy & Security › Developer Mode, then restart. Not
-   there yet? It appears once siboot is waiting to pair, so turn it on then.
-3. **Run siboot.** Connect LocalDevVPN, then open a-Shell mini, paste this and press Return:
+**The iPhone self-install route and signed-download distribution are temporarily unavailable.**
+The previous instructions depended on `avongg/siboot` and a separate signed-build repository.
+Those endpoints currently return 404, so the old `curl` command must not be used and no
+enterprise-signed download is being advertised here.
 
-   ```sh
-   curl -fsSL https://raw.githubusercontent.com/avongg/siboot/main/ashell/install.sh | sh
-   ```
+This repository contains the BookInstaller source code. It does not currently publish a verified
+signed IPA or a working self-install service. Do not enter your Apple Account credentials into
+third-party or unofficial builds.
 
-   It installs siboot and opens its page in a-Shell. Tap **Allow** when a-Shell asks for the local
-   network. Pick BookInstaller on the Install tab and tap **Install**. The first time, it pairs the
-   iPhone with itself: tap **Start pairing** (a Picture in Picture keeps siboot running and shows
-   the code), open **Settings › Privacy & Security › Developer Mode**, scroll to the bottom, tap
-   **Pair with siboot**, and enter your passcode and the 6-digit code. Go back to a-Shell once
-   Settings says it's paired (later runs use the saved pairing). Then enter your Apple account
-   email, password and verification code. The first time, trust your Apple account in **Settings ›
-   General › VPN & Device Management**. Keep a-Shell open while siboot works; later, just type
-   `siboot` in it.
-4. **Open BookInstaller.** With LocalDevVPN connected, log in with your Apple account and tap
-   **Install SideStore** or **Install SideStore + LiveContainer**.
+The installation instructions will be restored here only after the official installer and signed
+distribution endpoints have been verified.
 
-### Legacy: enterprise certificates
-
-Before iOS 27, or if siboot doesn't work for you, install BookInstaller with one of the enterprise
-certificates at [bookinstaller.net/#legacy](https://github.com/snowDNS/BookI-installer-/#legacy) instead, then go on
-from step 4.
+</details>
 
 ### Links
 
@@ -204,16 +187,13 @@ anyone can inspect exactly what it does.
 | `ios-tests/` | The app's unit tests (`BookInstallerTests`) |
 | `rust-core/` | Rust core compiled into `BookInstallerFFI.xcframework` |
 | `scripts/` | Build, check and release scripts |
-| `.github/` | Workflows that check pull requests, build the unsigned IPA, publish it as a release and hand it to the signer |
+| `.github/` | The current CI workflow that builds and tests the iOS app |
 
-Signed builds and the install page live in [avongg/BookInstaller-Signed](https://github.com/snowDNS/BookI-installer--Signed):
-it signs each release's IPA with every certificate, attaches the signed IPAs to a release of its own and
-deploys [bookinstaller.net](https://github.com/snowDNS/BookI-installer-/). No IPA is ever committed to either repository.
+**Distribution status:** this repository currently has no published GitHub Release and no verified
+signed-build or deployment workflow. The previously documented signed-build repository and siboot
+installer are not currently reachable at their documented URLs. They are separate projects; changes
+to this source repository do not update them automatically.
 
-siboot, which installs BookInstaller [from the iPhone itself](#how-to-use-it),
-lives in [avongg/siboot](https://github.com/avongg/siboot). Since 2.0.0 it's a Python program for
-a-Shell with its own engine, so a change here doesn't reach it. Its discontinued rootshell build compiled
-this repository's vendored crates through a submodule pinned to one commit.
 
 ## Contributing
 
