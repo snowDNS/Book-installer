@@ -219,6 +219,7 @@ cp -R "$FFI_CACHE/$ffi_key/BookInstallerFFI.xcframework" "$SRC/"
 # --- App icon -----------------------------------------------------------------
 # Always rebuild every AppIcon slot from the generated BookInstaller drill mark.
 # The old asset catalog PNGs came from SideInstaller and overrode the in-app logo.
+# This is the exact white-drill-on-yellow artwork used in the README.
 icon_source="$SRC/bookinstaller-logo.jpg"
 icon_set="$SRC/ios-app/Assets.xcassets/AppIcon.appiconset"
 if [ -f "$icon_source" ] && [ -d "$icon_set" ]; then
