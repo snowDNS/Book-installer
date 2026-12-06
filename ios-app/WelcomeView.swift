@@ -6,7 +6,7 @@ import UIKit
 /// What a first launch asks before the app opens, a page each: the terms,
 /// where this copy came from, and the Apple ID to sign in with.
 enum SetupPage: Int, CaseIterable, Hashable {
-    case terms, source, account
+    case terms, account
 
     /// The page's place in the setup, from 1.
     var number: Int { rawValue + 1 }
@@ -16,7 +16,6 @@ enum SetupPage: Int, CaseIterable, Hashable {
     static var resumed: SetupPage {
         let defaults = UserDefaults.standard
         if !defaults.bool(forKey: SetupView.acceptedTermsKey) { return .terms }
-        if !defaults.bool(forKey: OfficialSourceCheck.defaultsKey) { return .source }
         return .account
     }
 }
@@ -33,7 +32,6 @@ struct SetupView: View {
     static let acceptedTermsKey = "hasAcceptedTOS"
 
     @AppStorage(SetupView.acceptedTermsKey) private var hasAcceptedTOS = false
-    @AppStorage(OfficialSourceCheck.defaultsKey) private var confirmedOfficialSource = false
     /// Observed so labels redraw when the language changes.
     @EnvironmentObject private var loc: Localizer
 
@@ -103,11 +101,6 @@ struct SetupView: View {
         case .terms:
             TermsPage {
                 hasAcceptedTOS = true
-                advance(to: confirmedOfficialSource ? .account : .source)
-            }
-        case .source:
-            SourcePage {
-                confirmedOfficialSource = true
                 advance(to: .account)
             }
         case .account:
