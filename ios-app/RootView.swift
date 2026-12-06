@@ -89,7 +89,7 @@ struct RootView: View {
                       sideBySideManager: sideBySideManager,
                       sourcesManager: sourcesManager,
                       jitManager: jitManager)
-                .tabItem { Label(L("Tools"), systemImage: "wrench.and.screwdriver") }
+                .tabItem { Label(L("Tools"), systemImage: "wrench.and.screwdriver.fill") }
                 .tag(Page.tools)
             AboutView()
                 .tabItem { Label(L("About"), systemImage: "info.circle") }
