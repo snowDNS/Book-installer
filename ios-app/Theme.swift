@@ -7,27 +7,27 @@ enum Theme {
     // MARK: Surfaces
 
     /// Soft near-white canvas behind every screen.
-    static let page = Color(red: 0.949, green: 0.961, blue: 0.980)
+    static let page = Color(red: 0.965, green: 0.925, blue: 0.835)
     /// Cards stay pure white for a clear layer above the canvas.
-    static let card = Color.white
+    static let card = Color(red: 1.0, green: 0.975, blue: 0.91)
     /// Floating sheets and popups.
-    static let raised = Color.white
+    static let raised = Color(red: 1.0, green: 0.985, blue: 0.94)
     /// Monochrome control fill.
-    static let ice = Color(red: 0.93, green: 0.95, blue: 0.98)
+    static let ice = Color(red: 0.94, green: 0.88, blue: 0.75)
     static let control = ice
     /// Quiet but visible borders.
-    static let hairline = Color(red: 0.82, green: 0.86, blue: 0.92).opacity(0.72)
+    static let hairline = Color(red: 0.48, green: 0.40, blue: 0.28).opacity(0.24)
     /// Secondary copy and metadata.
-    static let muted = Color(red: 0.39, green: 0.44, blue: 0.52)
+    static let muted = Color(red: 0.24, green: 0.22, blue: 0.18)
 
     // MARK: Brand and status
 
     /// The BookInstaller mark is deliberately black and white.
-    static let navy = Color(red: 0.09, green: 0.16, blue: 0.29)
+    static let navy = Color(red: 0.06, green: 0.06, blue: 0.05)
     /// Main actions use a solid black fill.
-    static let blue = Color(red: 0.16, green: 0.36, blue: 0.82)
+    static let blue = Color(red: 1.0, green: 0.78, blue: 0.0)
     /// Links, selected controls and progress use the same monochrome accent.
-    static let accent = Color(red: 0.16, green: 0.36, blue: 0.82)
+    static let accent = Color(red: 1.0, green: 0.78, blue: 0.0)
     static let positive = Color(red: 0.18, green: 0.59, blue: 0.36)
     static let warning = Color(red: 0.78, green: 0.48, blue: 0.10)
     static let negative = Color(red: 0.78, green: 0.20, blue: 0.22)
@@ -60,7 +60,7 @@ struct AppBackground: View {
             .overlay(alignment: .top) {
                 LinearGradient(
                     colors: [
-                        Color(red: 0.88, green: 0.92, blue: 0.99).opacity(0.82),
+                        Color(red: 1.0, green: 0.96, blue: 0.86).opacity(0.78),
                         Color.white.opacity(0.18),
                         Color.white.opacity(0)
                     ],
@@ -755,7 +755,7 @@ private struct PrimaryButtonBody: View {
         let shape = RoundedRectangle(cornerRadius: Theme.controlRadius, style: .continuous)
         configuration.label
             .font(.headline)
-            .foregroundStyle(isEnabled ? Color.white : Theme.muted)
+            .foregroundStyle(isEnabled ? Color.black : Theme.muted)
             // A spinner in the label, while the button's action is under way.
             .tint(.white)
             .frame(maxWidth: .infinity, minHeight: 52)
