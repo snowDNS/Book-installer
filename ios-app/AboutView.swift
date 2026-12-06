@@ -57,11 +57,15 @@ struct AboutView: View {
 
     private var summary: some View {
         PanelCard {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 14) {
                 sectionTitle(L("About"), systemImage: "info.circle")
                 Text(L("BookInstaller installs SideStore and LiveContainer straight onto your iPhone, with no PC involved."))
                     .font(.subheadline)
                     .fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 8) {
+                    AboutTag(title: L("No computer"), systemImage: "desktopcomputer")
+                    AboutTag(title: L("On-device install"), systemImage: "iphone")
+                }
             }
         }
     }
@@ -172,6 +176,26 @@ struct AboutView: View {
 
     private func sectionTitle(_ title: String, systemImage: String) -> some View {
         SectionTitle(title: title, systemImage: systemImage)
+    }
+}
+
+// MARK: - Small feature tag
+
+/// A compact capability label, kept quiet beneath the About description.
+private struct AboutTag: View {
+    var title: String
+    var systemImage: String
+
+    var body: some View {
+        Label(title, systemImage: systemImage)
+            .font(.caption.weight(.medium))
+            .foregroundStyle(Theme.accent)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 7)
+            .background(Capsule().fill(Theme.control))
+            .overlay(Capsule().strokeBorder(Theme.hairline, lineWidth: 1))
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
     }
 }
 
