@@ -40,8 +40,7 @@ struct BookInstallerApp: App {
                         .task { await updateChecker.check() }
                         .transition(.opacity)
                 } else {
-                    // The terms, the bookinstaller.net question and the Apple
-                    // ID, a page each; the pages move among themselves.
+                    // The terms and Apple ID setup pages move among themselves.
                     SetupView()
                         .environmentObject(localizer)
                         .environmentObject(accounts)
