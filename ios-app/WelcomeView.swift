@@ -251,39 +251,6 @@ private struct TermsPage: View {
     }
 }
 
-/// Page 2: was this copy downloaded from bookinstaller.net? "No" turns the
-/// page into the warning, with Back to answer again; the bar stays where it
-/// is, as the answer is still to come.
-private struct SourcePage: View {
-    let onConfirm: () -> Void
-    @State private var unofficial = false
-
-    var body: some View {
-        SetupPageLayout {
-            ZStack {
-                if unofficial {
-                    OfficialSourceWarning()
-                        .transition(.cardAppear)
-                } else {
-                    OfficialSourceQuestion()
-                        .transition(.cardAppear)
-                }
-            }
-        } actions: {
-            ZStack {
-                if unofficial {
-                    OfficialSourceWarningActions(onBack: { unofficial = false }, onConfirm: onConfirm)
-                        .transition(.cardAppear)
-                } else {
-                    OfficialSourceAnswers(onYes: onConfirm) { unofficial = true }
-                        .transition(.cardAppear)
-                }
-            }
-        }
-        .animation(.smooth(duration: 0.35), value: unofficial)
-    }
-}
-
 /// Page 3: the Apple ID every screen that signs in uses. Can be skipped and
 /// set later in Settings › Account.
 private struct AccountPage: View {
