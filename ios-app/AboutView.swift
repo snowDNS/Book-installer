@@ -38,7 +38,7 @@ struct AboutView: View {
     // MARK: Header
 
     private var header: some View {
-        BrandHeader(icon: "info.circle", image: "AppLogo", title: "BookInstaller",
+        BrandHeader(icon: "info.circle", image: "BookInstallerLogo", title: "BookInstaller",
                     subtitle: L("an app by avongg")) {
             Text(versionText)
                 .font(.footnote.monospaced())
