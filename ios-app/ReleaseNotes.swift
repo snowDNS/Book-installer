@@ -288,6 +288,24 @@ struct ReleaseNotesView: View {
             failure(message)
         case .loaded(let releases):
             LazyVStack(spacing: 16) {
+                PanelCard {
+                    VStack(alignment: .leading, spacing: 8) {
+                        SectionTitle(title: L("What's new"), systemImage: "sparkles")
+                        Text(L("The latest BookInstaller changes, fixes and improvements."))
+                            .font(.subheadline)
+                            .foregroundStyle(Theme.muted)
+                            .fixedSize(horizontal: false, vertical: true)
+                        HStack(spacing: 6) {
+                            Image(systemName: "arrow.down.circle")
+                                .foregroundStyle(Theme.accent)
+                            Text(L("%d releases", releases.count))
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(Theme.muted)
+                                .monospacedDigit()
+                        }
+                        .padding(.top, 2)
+                    }
+                }
                 ForEach(releases) { release in
                     ReleaseCard(release: release, tag: tag(for: release))
                 }
