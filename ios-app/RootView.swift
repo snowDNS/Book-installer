@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Tab container (Install, My apps, Tools, About). Each page draws its own
+/// Tab container (Install, Tools, About). Each page draws its own
 /// `AppBackground`, since `TabView` would hide a shared one. Also hosts the
 /// sign-in sheet (2FA, and which team signs) and the pages' popups, so they
 /// show over any tab.
