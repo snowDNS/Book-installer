@@ -205,7 +205,7 @@ if [ -d "$FFI_CACHE/$ffi_key/BookInstallerFFI.xcframework" ]; then
   echo "==> Rust library: reusing the build of this rust-core"
 else
   echo "==> Building the Rust library (new rust-core, can take a few minutes)"
-  (cd "$SRC" && ./build-rust.sh) >>"$LOG" 2>&1 || build_failed "Rust build failed"
+  (cd "$SRC" && bash ./build-rust.sh) >>"$LOG" 2>&1 || build_failed "Rust build failed"
   rm -rf "$FFI_CACHE/$ffi_key"
   mkdir -p "$FFI_CACHE/$ffi_key"
   mv "$SRC/BookInstallerFFI.xcframework" "$FFI_CACHE/$ffi_key/"
