@@ -9,25 +9,15 @@ on:
         default: "2.4.1"
         type: string
   push:
-    branches:
-      - main
     tags:
       - "v*"
-    paths:
-      - ".github/workflows/build-ipa.yml"
-      - "project.yml"
-      - "build-rust.sh"
-      - "rust-core/**"
-      - "ios-app/**"
-      - "ios-live-activity/**"
-      - "scripts/export-ipa.sh"
 
 permissions:
   contents: read
 
 concurrency:
   group: bookinstaller-ipa-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build-ipa:
