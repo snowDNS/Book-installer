@@ -16,6 +16,8 @@ on:
       - "scripts/export-ipa.sh"
       - "bookinstaller-logo.jpg"
       - "ios-app/Assets.xcassets/AppIcon.appiconset/**"
+      - "ios-app/RootView.swift"
+      - ".github/workflows/build-ipa.yml"
 
 permissions:
   contents: read
