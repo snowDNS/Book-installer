@@ -9,9 +9,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://raw.githubusercontent.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/avongg/BookInstaller/main/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="https://raw.githubusercontent.com/avongg/BookInstaller/main/favicon-192.png">
-<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/avongg/BookInstaller/main/app-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/snowDNS/BookI-installer-/main/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://raw.githubusercontent.com/snowDNS/BookI-installer-/main/favicon-192.png">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/snowDNS/BookI-installer-/main/app-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050b18">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="BookInstaller">
 <meta property="og:title" content="Install with BookInstaller">
 <meta property="og:description" content="Tap to open this .ipa in BookInstaller. The app shows where it comes from and asks before downloading anything.">
-<meta property="og:image" content="https://raw.githubusercontent.com/avongg/BookInstaller/main/app-icon.png">
+<meta property="og:image" content="https://raw.githubusercontent.com/snowDNS/BookI-installer-/main/app-icon.png">
 <style>
   /* The site's palette (assets/site.css in avongg/BookInstaller-Signed, from
      the app's Theme.swift), kept in this file: its Content-Security-Policy
@@ -44,14 +44,11 @@
   }
   :focus-visible{outline:2px solid var(--accent); outline-offset:3px}
   .wrap{max-width:520px; margin:0 auto}
-
   .hero,.panel,.footer{animation:rise .7s var(--ease) both}
   .panel{animation-delay:.08s}
   .footer{animation-delay:.16s}
   @keyframes rise{from{opacity:0; transform:translateY(12px)}}
   @media (prefers-reduced-motion:reduce){ .hero,.panel,.footer{animation:none} }
-
-  /* ---- hero ---- */
   .hero{text-align:center; padding:32px 0 8px}
   .logo{
     display:block; width:72px; height:72px; margin:0 auto 24px; border-radius:17px;
@@ -59,8 +56,6 @@
   }
   h1{margin:0; font-size:clamp(28px,7vw,40px); line-height:1.1; font-weight:600; letter-spacing:-.025em}
   .tagline{margin:12px auto 0; max-width:26rem; color:var(--text-2)}
-
-  /* ---- the link ---- */
   .panel{margin-top:32px}
   .card{
     padding:20px; color:var(--text-2); font-size:15px;
@@ -73,7 +68,6 @@
   .host-row + .label{margin-top:16px}
   .host-row{display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap}
   .host{margin:0; color:var(--text); font-size:21px; line-height:1.3; font-weight:600; letter-spacing:-.01em; overflow-wrap:anywhere}
-  /* A link that isn't encrypted, said the way the app says how something stands. */
   .flag{display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--warning); white-space:nowrap}
   .flag::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--warning)}
   .url{
@@ -88,8 +82,6 @@
     font:400 13px/1.5 var(--mono); color:var(--text); overflow-wrap:anywhere;
   }
   .card .url + p, .card p + .url{margin-top:12px}
-
-  /* ---- open button ---- */
   .open-btn{
     display:flex; align-items:center; justify-content:center; gap:8px;
     width:100%; height:52px; margin-top:16px; border-radius:26px;
@@ -101,11 +93,9 @@
   .open-btn:hover{background:var(--blue-hover)}
   .open-btn:active{transform:scale(.98)}
   .status{margin:12px 4px 0; text-align:center; color:var(--muted); font-size:14px}
-
   .get-app{margin:24px 4px 0; text-align:center; color:var(--text-2); font-size:15px}
   .get-app a, .status a{color:var(--accent); text-decoration:none}
   .get-app a:hover, .status a:hover{text-decoration:underline; text-underline-offset:3px}
-
   .footer{margin-top:48px; text-align:center; color:var(--muted); font-size:14px}
   .footer a{color:var(--text-2); text-decoration:none}
   .footer a:hover{color:var(--text)}
@@ -113,13 +103,11 @@
 </head>
 <body>
 <div class="wrap">
-
   <header class="hero">
-    <img class="logo" src="https://raw.githubusercontent.com/avongg/BookInstaller/main/app-icon.png" alt="BookInstaller">
+    <img class="logo" src="https://raw.githubusercontent.com/snowDNS/BookI-installer-/main/app-icon.png" alt="BookInstaller">
     <h1 id="title">Install with BookInstaller</h1>
     <p class="tagline" id="tagline">BookInstaller shows you this link and asks before it downloads anything.</p>
   </header>
-
   <main class="panel">
     <noscript>
       <div class="card error">
@@ -127,8 +115,6 @@
         <p>This page needs JavaScript to read the link it was given.</p>
       </div>
     </noscript>
-
-    <!-- A valid link: where it downloads from, the whole link, and the button. -->
     <div id="ok" hidden>
       <div class="card">
         <p class="label">Downloads from</p>
@@ -145,32 +131,21 @@
       </a>
       <p class="status" id="status"></p>
     </div>
-
-    <!-- No link, or one this page won't hand on. -->
     <div class="card error" id="error" hidden>
       <p class="error-title" id="error-title"></p>
       <p id="error-text"></p>
       <code class="url" id="error-value" hidden></code>
       <p id="error-usage" hidden>Links to this page look like <code>https://github.com/snowDNS/BookI-installer-/open.html?url=</code> followed by the <code>https://</code> address the .ipa downloads from.</p>
     </div>
-
     <p class="get-app">Don't have BookInstaller yet? <a href="index.html#setup">Get it from the install page</a></p>
   </main>
-
   <footer class="footer">
     <a href="index.html">BookInstaller</a> · <a href="index.html#setup">Install</a> · <a href="terms.html">Terms of Service</a>
   </footer>
-
 </div>
-
 <script>
 (function () {
   "use strict";
-
-  // The `url` parameter as written, or null. Taken from the raw query rather
-  // than URLSearchParams so a "+" in the link stays a "+". A link pasted in
-  // without encoding (…?url=https://host/App.ipa?token=a&b=c) keeps its own
-  // "?" and "&", so everything after "url=" is the link.
   function readTarget() {
     var query = location.search.replace(/^\?/, "");
     if (!query) return null;
@@ -190,14 +165,9 @@
     }
     return null;
   }
-
   function show(id) { document.getElementById(id).hidden = false; }
   function setText(id, text) { document.getElementById(id).textContent = text; }
-
-  function clip(text) {
-    return text.length > 300 ? text.slice(0, 300) + "…" : text;
-  }
-
+  function clip(text) { return text.length > 300 ? text.slice(0, 300) + "…" : text; }
   function fail(title, text, value, usage) {
     document.title = "BookInstaller: link can't be opened";
     setText("title", "Can't open this link");
@@ -211,34 +181,23 @@
     if (usage) show("error-usage");
     show("error");
   }
-
   var target = readTarget();
   if (target === null || (typeof target === "string" && !target.trim())) {
-    fail("No link to open",
-      "This page passes a link to an .ipa on to BookInstaller, but it wasn't given one.",
-      null, true);
+    fail("No link to open", "This page passes a link to an .ipa on to BookInstaller, but it wasn't given one.", null, true);
     return;
   }
   if (typeof target !== "string") {
-    fail("That link is garbled",
-      "Its percent-encoding is broken, so it can't be read back.",
-      target.malformed, true);
+    fail("That link is garbled", "Its percent-encoding is broken, so it can't be read back.", target.malformed, true);
     return;
   }
-
   target = target.trim();
   var link;
-  try {
-    link = new URL(target);
-  } catch (e) {
-    link = null;
-  }
+  try { link = new URL(target); } catch (e) { link = null; }
   if (!link || (link.protocol !== "https:" && link.protocol !== "http:")) {
-    var scheme = link ? link.protocol : (target.match(/^[a-z][a-z0-9+.\-]*:/i) || [""])[0];
+    var scheme = link ? link.protocol : (target.match(/^[a-z][a-z0-9+\.\-]*:/i) || [""])[0];
     fail("Only web links can be opened",
-      scheme
-        ? "This page only opens http:// and https:// links, not " + scheme + " ones."
-        : "This page only opens http:// and https:// links, and this isn't one.",
+      scheme ? "This page only opens http:// and https:// links, not " + scheme + " ones."
+             : "This page only opens http:// and https:// links, and this isn't one.",
       target, true);
     return;
   }
@@ -246,18 +205,12 @@
     fail("That link has no host", "There's no server name in it to download from.", target, true);
     return;
   }
-
-  // What BookInstaller is given is exactly what's shown: the parsed link.
   var appLink = "bookinstaller://install?url=" + encodeURIComponent(link.href);
   setText("host", link.host);
   setText("url", link.href);
   if (link.protocol === "http:") show("insecure");
   document.getElementById("open").href = appLink;
   show("ok");
-
-  // BookInstaller only runs on iPhone and iPad (iPadOS reports itself as a
-  // Mac, so count touch points), so only try opening it there. iOS often
-  // ignores this without a tap, which is what the button is for.
   var ua = navigator.userAgent;
   var appleTouch = /iPhone|iPad|iPod/.test(ua) ||
     (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -266,7 +219,6 @@
     return;
   }
   setText("status", "Opening BookInstaller… If nothing happens, tap the button.");
-
   var tried = false;
   function tryOpen() {
     if (tried || document.visibilityState === "hidden") return;
