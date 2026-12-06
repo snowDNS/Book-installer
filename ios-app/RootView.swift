@@ -8,7 +8,7 @@ struct RootView: View {
     /// The tabs. The selection is tracked so a tab switch can tick, and a
     /// link can bring the Install tab forward.
     private enum Page: Hashable {
-        case install, myApps, tools, about
+        case install, tools, about
     }
 
     /// What the sign-in sheet shows: a 2FA prompt, or which team signs.
@@ -81,9 +81,6 @@ struct RootView: View {
             ContentView()
                 .tabItem { Label(L("Install"), systemImage: "square.and.arrow.down") }
                 .tag(Page.install)
-            MyAppsView(manager: appsManager)
-                .tabItem { Label(L("My apps"), systemImage: "square.grid.2x2") }
-                .tag(Page.myApps)
             ToolsView(pairingManager: pairingManager,
                       certManager: certManager,
                       locationManager: locationManager,
@@ -133,7 +130,7 @@ struct RootView: View {
         // can show how many there are.
         .task { await sourcesManager.checkAtLaunch(apps: appsManager) }
         .toolbarBackground(.visible, for: .tabBar)
-        .toolbarBackground(Color.white.opacity(0.96), for: .tabBar)
+        .toolbarBackground(Theme.card.opacity(0.98), for: .tabBar)
         .toolbarColorScheme(.light, for: .tabBar)
         .tint(Theme.accent)
         .preferredColorScheme(.light)
@@ -626,12 +623,19 @@ struct ToolsView: View {
                         .buttonStyle(.plain, sound: .tick)
                         .cascadeItem(rowIndex(5))
                         NavigationLink {
+                            MyAppsView(manager: appsManager)
+                        } label: {
+                            ToolTile(icon: "square.grid.2x2", title: L("My apps"))
+                        }
+                        .buttonStyle(.plain, sound: .tick)
+                        .cascadeItem(rowIndex(6))
+                        NavigationLink {
                             AppsView(manager: appsManager)
                         } label: {
                             ToolTile(image: "AppsLogo", title: L("Sideloaded apps"))
                         }
                         .buttonStyle(.plain, sound: .tick)
-                        .cascadeItem(rowIndex(6))
+                        .cascadeItem(rowIndex(7))
                         NavigationLink {
                             SourcesView(manager: sourcesManager, appsManager: appsManager)
                         } label: {
@@ -639,7 +643,7 @@ struct ToolsView: View {
                                      count: sourcesManager.updateCount(installed: appsManager.entries))
                         }
                         .buttonStyle(.plain, sound: .tick)
-                        .cascadeItem(rowIndex(7))
+                        .cascadeItem(rowIndex(8))
                     }
                 }
                 // No bottom padding: the tab bar's inset already clears the last
